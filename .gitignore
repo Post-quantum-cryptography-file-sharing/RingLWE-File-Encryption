@@ -1,0 +1,22 @@
+# Build output
+bin/
+obj/
+
+# Rider / Visual Studio user files
+.idea/**/workspace.xml
+.idea/**/tasks.xml
+.idea/**/usage.statistics.xml
+.idea/**/shelf/
+*.user
+*.suo
+.vs/
+
+# macOS
+.DS_Store
+
+# Playground input: keep the folder, ignore whatever file is put in it
+RingLWE-File-Encryption/RingLWE-File-Encryption/Input/*
+!RingLWE-File-Encryption/RingLWE-File-Encryption/Input/.gitkeep
+
+# Playground output (encrypted / decrypted files): ignore entirely
+RingLWE-File-Encryption/RingLWE-File-Encryption/Output/

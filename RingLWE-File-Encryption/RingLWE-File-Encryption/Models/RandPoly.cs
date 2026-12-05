@@ -1,0 +1,24 @@
+using System.Security.Cryptography;
+
+namespace RingLWE_File_Encryption.Models;
+
+public static class RandPoly
+{
+    // a := randpoly(x, degree = n-1, dense, coeffs = rand(0..q-1))
+    public static int[] UniformPoly(int n, int q)
+    {
+        var p = new int[n];
+        for (var i = 0; i < n; i++)
+            p[i] = RandomNumberGenerator.GetInt32(0, q);
+        return p;
+    }
+
+    // s, e, r, e_aux, e_msg := modp(randpoly(x, degree = n-1, dense, coeffs = rand(-3..3)), q)
+    public static int[] FromDistribution(int n, int[] distribution)
+    {
+        var p = new int[n];
+        for (var i = 0; i < n; i++)
+            p[i] = distribution[RandomNumberGenerator.GetInt32(distribution.Length)];
+        return p;
+    }
+}
