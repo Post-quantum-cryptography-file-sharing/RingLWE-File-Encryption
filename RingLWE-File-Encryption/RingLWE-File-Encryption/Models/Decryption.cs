@@ -15,12 +15,16 @@ public class Decryption
         Key = key;
         EncryptedFile = encryptedFile;
 
-        var bytes = new List<byte>(encryptedFile.Blocks.Count * Key.BytesPerBlock);
-        foreach (var block in encryptedFile.Blocks)
+        var chunks = new byte[encryptedFile.Blocks.Count][];
+        Parallel.For(0, chunks.Length, i =>
         {
-            var bits = DecryptBlock(block);
-            bytes.AddRange(FileHelper.BitsToBytes(bits));
-        }
+            var bits = DecryptBlock(encryptedFile.Blocks[i]);
+            chunks[i] = FileHelper.BitsToBytes(bits);
+        });
+
+        var bytes = new List<byte>(chunks.Length * Key.BytesPerBlock);
+        foreach (var chunk in chunks)
+            bytes.AddRange(chunk);
 
         DecryptedBytes = bytes.Take(encryptedFile.OriginalLength).ToArray();
     }

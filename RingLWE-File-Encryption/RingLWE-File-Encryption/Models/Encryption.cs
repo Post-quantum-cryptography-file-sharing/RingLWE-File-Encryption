@@ -16,11 +16,16 @@ public class Encryption
         this.key = key;
         this.file = file;
 
-        foreach (var block in FileHelper.SplitIntoBlocks(file.Bytes, Key.BytesPerBlock))
+        var blocks = FileHelper.SplitIntoBlocks(file.Bytes, Key.BytesPerBlock);
+        
+        var results = new (int[] c_aux, int[] c_msg)[blocks.Count];
+        Parallel.For(0, blocks.Count, i =>
         {
-            var m = FileHelper.BytesToBits(block);
-            EncryptedBlocks.Add(EncryptBlock(m));
-        }
+            var m = FileHelper.BytesToBits(blocks[i]);
+            results[i] = EncryptBlock(m);
+        });
+
+        EncryptedBlocks.AddRange(results);
     }
 
     private (int[] c_aux, int[] c_msg) EncryptBlock(int[] m)
