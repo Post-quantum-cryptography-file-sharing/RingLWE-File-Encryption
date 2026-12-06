@@ -63,7 +63,7 @@ public static class FileHelper
 
     public static string SaveEncryptedFile(Encryption encryption)
     {
-        var path = Path.Combine(GetOutputDir(), encryption.FileName + ".rlwe");
+        var path = Path.Combine(GetOutputDir(encryption.Optimized), encryption.FileName + ".rlwe");
 
         using var writer = new BinaryWriter(File.Create(path));
         writer.Write(Magic);
@@ -104,14 +104,14 @@ public static class FileHelper
 
     public static string SaveDecryptedFile(Decryption decryption)
     {
-        var path = Path.Combine(GetOutputDir(), decryption.FileName);
+        var path = Path.Combine(GetOutputDir(decryption.Optimized), decryption.FileName);
 
         File.WriteAllBytes(path, decryption.DecryptedBytes);
         return path;
     }
 
-    private static string GetOutputDir()
-        => Directory.CreateDirectory(Path.Combine(FindProjectRoot(), StorageFolder)).FullName;
+    private static string GetOutputDir(bool optimized)
+        => Directory.CreateDirectory(Path.Combine(FindProjectRoot(), StorageFolder, optimized ? "Optimized" : "Original")).FullName;
 
     private static int[] ReadPoly(BinaryReader reader)
     {

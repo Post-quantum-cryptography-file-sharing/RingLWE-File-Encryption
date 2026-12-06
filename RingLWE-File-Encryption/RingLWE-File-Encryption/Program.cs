@@ -11,17 +11,27 @@ public static class Program
 
         var file = FileHelper.ReadInputFile();
 
+        Console.WriteLine("Original (1 bit per coefficient)");
+        Run(key, file, optimized: false);
+
+        Console.WriteLine();
+        Console.WriteLine("Optimized (2 bits per coefficient)");
+        Run(key, file, optimized: true);
+    }
+
+    private static void Run(Key key, (string FileName, byte[] Bytes) file, bool optimized)
+    {
         var watch = Stopwatch.StartNew();
-        var encryption = new Encryption(key, file);
+        var encryption = new Encryption(key, file, optimized);
         var encryptedPath = FileHelper.SaveEncryptedFile(encryption);
-        
+
         Console.WriteLine($"Encryption: {watch.Elapsed.TotalSeconds:F2} seconds");
 
         watch.Restart();
         var encryptedFile = FileHelper.ReadEncryptedFile(encryptedPath);
-        var decryption = new Decryption(key, encryptedFile);
+        var decryption = new Decryption(key, encryptedFile, optimized);
         FileHelper.SaveDecryptedFile(decryption);
-        
+
         Console.WriteLine($"Decryption: {watch.Elapsed.TotalSeconds:F2} seconds");
 
         var originalSize = file.Bytes.Length;
