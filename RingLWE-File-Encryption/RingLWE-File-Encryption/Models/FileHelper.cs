@@ -63,7 +63,7 @@ public static class FileHelper
 
     public static string SaveEncryptedFile(Encryption encryption)
     {
-        var path = Path.Combine(GetOutputDir(encryption.Optimized), encryption.FileName + ".rlwe");
+        var path = Path.Combine(GetOutputDir(encryption.Optimized), Path.GetFileNameWithoutExtension(encryption.FileName) + ".rlwe");
 
         using var writer = new BinaryWriter(File.Create(path));
         writer.Write(Magic);
